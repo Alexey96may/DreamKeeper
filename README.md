@@ -142,7 +142,3 @@ DreamKeeper/
 - **[CONTRIBUTING.md](./CONTRIBUTING.md)** — Development workflow, architecture guidelines, and pull request checklist.
 - **[STYLING.md](./STYLING.md)** — Tailwind CSS v4 architecture, theme token system, and responsive typography rules.
 - **[LICENSE](./LICENSE)** — MIT License.
-
-```
-
-```
