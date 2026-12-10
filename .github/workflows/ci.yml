@@ -59,5 +59,7 @@ jobs:
               uses: cypress-io/github-action@v6
               with:
                   build: npx vite build
-                  start: npm run preview -- --port 4173
-                  wait-on: 'http://localhost:4173'
+                  start: npx vite preview --host 127.0.0.1 --port 4173 --strictPort
+                  wait-on: 'http://127.0.0.1:4173/DreamKeeper/'
+              env:
+                  CYPRESS_baseUrl: 'http://127.0.0.1:4173/DreamKeeper/'
