@@ -26,7 +26,7 @@ jobs:
             - name: Set up Node
               uses: actions/setup-node@v4
               with:
-                  node-version: 20
+                  node-version: 22
                   cache: 'npm'
 
             - name: Install dependencies
@@ -35,7 +35,6 @@ jobs:
             - name: Build
               run: npm run build
 
-            # Копируем index.html в 404.html для корректной работы SPA-роутинга при перезагрузке
             - name: Copy index.html to 404.html
               run: cp dist/index.html dist/404.html
 
