@@ -1,75 +1,121 @@
-# 🌙 DreamKeeper (PWA)
+# DreamKeeper
 
-> A modern, offline-first dream journal web application featuring a clean architecture, deep data privacy, and atmospheric visual themes.
+Offline-first Progressive Web App (PWA) for dream journaling, daily state tracking, and symbol exploration with local storage and multi-theme visual customization.
 
-**🔗 [Live Demo / Try it online](https://alexey96may.github.io/DreamKeeper/)**
+**[Live Demo](https://alexey96may.github.io/DreamKeeper/)** · **[Contributing](./CONTRIBUTING.md)** · **[Roadmap](./ROADMAP.md)** · **[Styling Guide](./STYLING.md)**
 
-![Vue.js](https://img.shields.io/badge/Vue.js-3.4+-4FC08D?style=flat-square&logo=vue.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4+-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
+![Vue.js](https://img.shields.io/badge/Vue.js-3.5-4FC08D?style=flat-square&logo=vue.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Offline--First-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+[![Deploy](https://github.com/Alexey96may/DreamKeeper/actions/workflows/deploy.yml/badge.svg)](https://github.com/Alexey96may/DreamKeeper/actions/workflows/deploy.yml)
+[![CI](https://github.com/Alexey96may/DreamKeeper/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexey96may/DreamKeeper/actions/workflows/ci.yml)
+
+![DreamKeeper Banner](./docs/banner.png)
 
 ---
 
-## About the Project
+## Overview
 
-**DreamKeeper** is a Progressive Web App (PWA) built for tracking dreams, analyzing daily emotional states, and exploring dream symbolism. With a strict **privacy-first approach**, all data is stored securely and locally on the user's device using **IndexedDB**, ensuring complete confidentiality without relying on external servers.
+**DreamKeeper** is a local-first web application designed to record dreams, track daily emotional and physical metrics, and organize personal symbol dictionaries and interpretations. All user data is stored directly on the device in **IndexedDB** without external backend dependencies.
 
-Designed as a production-ready portfolio project, it emphasizes solid software architecture, strict typing, and high UI/UX standards.
+The project is built with strict TypeScript typing, schema validation, unit/integration/E2E test coverage, and a modular codebase structured toward Clean Architecture principles.
 
 ---
 
 ## Key Features
 
-- 📔 **Dreams & Daily States:** Record detailed dream logs, morning moods, energy levels, and sleep quality scores.
-- 🎨 **Atmospheric Themes:** Over 10 custom visual styles to match different moods (Classic, Astronomy, Cinema, Cthulhu, Noir, Folk, Paganism, Alchemy, Temple, Astrology, Archive, and Clinic).
-- 🔍 **Advanced Filtering:** Multi-level search with live active filter tags displayed directly in the view.
-- 📅 **Interactive Calendar:** Seamless integration with `v-calendar` for a quick overview of dreams and daily states by date.
-- 🔗 **Local Sharing («Share Dream»):** Unique hash-based link sharing and QR code generation without a backend.
-- 💾 **Backup & Restore:** Full database export and import with version schema support.
-- 📱 **Cross-Platform:** Works natively as a web PWA and builds to Android via **Capacitor**.
+- **Dreams & Daily States:** Log structured dream entries (categories, tags, rating, clarity, emotions, related dreams, interpretations) alongside daily mood, energy, and sleep quality records.
+- **13 Visual Themes:** Custom CSS variable palettes and GPU-composited SVG/gradient backgrounds (`Default/Light`, `Astronomy`, `Hi-Fi`, `Alchemy`, `Pagan`, `Nature`, `Astrology`, `Cinema`, `Cthulhu`, `Archive`, `Noir`, `Clinic`, and `Temple`).
+- **Multi-Level Filtering:** Combined draft and active filters with live active filter tags and cached filter state.
+- **Interactive Calendar:** Monthly and weekly calendar views powered by `v-calendar-3` with dream quality indicators, mood highlights, and day summary popovers.
+- **Local Hash Sharing:** Stateless dream sharing via URL hash serialization (`ShareDreamModal`) and QR code generation without server storage.
+- **Versioned Backup & Restore:** Full database export and import with schema version checks.
+- **Offline-First PWA:** Installable web application with service worker caching (`vite-plugin-pwa`) and planned Capacitor Android packaging.
 
 ---
 
-## Architecture & Design Patterns
+## Screenshots
 
-The project follows **Clean Architecture** principles to maintain a strict separation of concerns:
+|            Calendar & Daily Overview             |               Dream Entry & Details               |
+| :----------------------------------------------: | :-----------------------------------------------: |
+| ![Calendar View](./docs/screenshot-calendar.png) | ![Dream Detail View](./docs/screenshot-dream.png) |
 
-- **UI Layer:** Vue 3 (Composition API), Vue Router, Pinia, Tailwind CSS.
-- **Domain Layer:** Pure business logic completely decoupled from UI frameworks and database drivers.
-- **Data Layer:** Repository pattern with abstract Data Sources (IndexedDB via `idb`) instantiated through factories: `Services -> Factory -> Repository -> Source`.
-- **Validation:** Lightweight and type-safe validation powered by **Valibot**.
+---
+
+## Architecture & Project Structure
+
+The codebase separates UI presentation, state management, validation schemas, and IndexedDB data access, evolving progressively toward a layered Clean Architecture (`Services -> Factory -> Repository -> Source`):
+
+```text
+DreamKeeper/
+├── .github/workflows/       # GitHub Actions (CI checks & GitHub Pages deployment)
+├── cypress/                 # End-to-end tests (Cypress)
+├── docs/                    # README banner and application screenshots
+├── public/                  # Static assets and PWA icons
+├── src/
+│   ├── assets/              # Local fonts, theme SVGs, and Tailwind v4 styles
+│   ├── components/
+│   │   ├── cards/           # Domain display cards (dreams, stats, interpretations)
+│   │   ├── sections/        # Page sections, modals, header, filter bars
+│   │   ├── skeletons/       # Loading skeleton placeholders
+│   │   ├── themes/          # Animated background components for all 13 themes
+│   │   └── ui/              # Accessible base UI controls (inputs, buttons, tooltips, toasts)
+│   ├── composables/         # Reusable composition logic (CRUD, routing, DB import/export)
+│   ├── constants/           # Dream and theme constants
+│   ├── directives/          # Custom Vue directives (v-scroll-reveal)
+│   ├── plugins/             # IndexedDB initialization and setup
+│   ├── router/              # Vue Router configuration
+│   ├── services/
+│   │   ├── data/            # Low-level IndexedDB data service (idb)
+│   │   ├── factories/       # Service and repository factories
+│   │   ├── repositories/    # Data repositories (dreams, states, symbols, aspects, interpretations)
+│   │   ├── schemas/         # Valibot validation schemas
+│   │   └── seeders/         # Initial seed data for dreams, symbols, aspects, and sources
+│   ├── stores/              # Pinia state modules
+│   ├── types/               # TypeScript interfaces and domain types
+│   ├── utils/               # Pure helpers (dates, formatting, math, routes)
+│   └── views/               # Route views (Home, Day, Dream Detail/Form/Search, Settings, About)
+└── tests/integration/       # Integration test suites (Vitest)
+```
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** Vue 3, TypeScript, Vite, Vue Router, Pinia
-- **Styling:** Tailwind CSS, PostCSS, CSS Custom Properties (Themes)
-- **Storage:** IndexedDB (`idb`), PWA Web Storage
-- **Mobile:** Capacitor (Android integration)
-- **Validation:** Valibot
-- **Testing:** Vitest, Cypress, Vue Test Utils
-- **Quality Assurance:** ESLint, Oxlint, Prettier, `vue-tsc`
+- **Core:** Vue 3 (`<script setup>`), TypeScript 6, Vite 8, Vue Router 5, Pinia 4
+- **Styling:** Tailwind CSS v4 (`@theme`, `@utility`), CSS Custom Properties — see [STYLING.md](./STYLING.md)
+- **Storage & Validation:** IndexedDB (`idb`), Valibot, `@vee-validate/valibot`
+- **UI & Utilities:** `lucide-vue-next`, `v-calendar-3`, `date-fns`, `qrcode`, `@popperjs/core`
+- **PWA:** `vite-plugin-pwa`
+- **Testing & QA:** Vitest, Vue Test Utils, `fake-indexeddb`, Cypress, ESLint, Oxlint, Prettier, `vue-tsc`
 
 ---
 
-## Getting Started
+# Getting Started
 
-Make sure you have Node.js (version 18+) installed on your machine.
+### Prerequisites
 
-1. **Clone the repository:**
+- **Node.js:** `^22.18.0` or `>=24.12.0`
+- **npm:** bundled with Node.js
+
+### Installation & Local Development
+
+1. **Clone the repository**:
+
     ```bash
     git clone [https://github.com/Alexey96may/DreamKeeper.git](https://github.com/Alexey96may/DreamKeeper.git)
-    cd dream-keeper
+    cd DreamKeeper
     ```
+
 2. **Install dependencies:**
 
     ```bash
     npm install
     ```
 
-3. **Run the development server:**
+3. **Start the development server:**
 
     ```bash
     npm run dev
@@ -77,15 +123,26 @@ Make sure you have Node.js (version 18+) installed on your machine.
 
 4. **Open http://localhost:5173 in your browser.**
 
-## Future Roadmap & Ideas
+### Available Scripts
 
-Here are some features and improvements planned for future releases:
+| Command                 | Description                                                  |
+| :---------------------- | :----------------------------------------------------------- |
+| `npm run dev`           | Start Vite development server                                |
+| `npm run build`         | Run type-check, unit/integration tests, and production build |
+| `npm run preview`       | Preview the production build locally                         |
+| `npm run type-check`    | Run `vue-tsc --build` type checking                          |
+| `npm run test:unit:run` | Run Vitest unit and integration tests once                   |
+| `npm run test:e2e:run`  | Run Cypress end-to-end tests in headless mode                |
+| `npm run lint`          | Run Oxlint and ESLint                                        |
+| `npm run format`        | Format `src/` with Prettier                                  |
 
-- [ ] **Mobile App & Capacitor Integration:** Packaging the PWA into a native Android application using Capacitor, adding native storage (SQLite) and local push notifications.
-- [ ] **AI-Powered Dream Interpreter:** Integration with local or cloud AI models to analyze dream symbols, emotional undertones, and archetypes.
-- [ ] **Social & Community Features (Backend API):** A server-side extension allowing users to share dreams anonymously, discuss interpretations, and crowdsource symbol definitions.
-- [ ] **Audio Voice Memos:** Ability to record and attach voice descriptions directly to a dream log.
-- [ ] **Expanded Symbol Dictionary:** Deep-dive databases for dream aspects, cultural symbols, and multi-source interpretations.
-- [ ] **Smart Dream Analytics & Reminders:** Push notifications and insights reminding users of past prophetic dreams, uncompleted drafts, or patterns from a year ago.
-- [ ] **Native SQLite & Media Storage:** Full migration of the local storage layer to SQLite for the native Android APK version, supporting offline photos and audio files.
-- [ ] **Advanced Swipes & Gestures:** Mobile gesture support (swipe to delete/edit cards, swipe between calendar months).
+## Documentation & Project Planning
+
+- **[ROADMAP.md](./ROADMAP.md)** — Current milestone progress, architectural refactoring vector, and planned features.
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — Development workflow, architecture guidelines, and pull request checklist.
+- **[STYLING.md](./STYLING.md)** — Tailwind CSS v4 architecture, theme token system, and responsive typography rules.
+- **[LICENSE](./LICENSE)** — MIT License.
+
+```
+
+```
