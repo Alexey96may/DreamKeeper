@@ -83,7 +83,7 @@ jobs:
               with:
                   build: ''
                   install: false
-                  start: npx vite preview --host 127.0.0.1 --port 4173 --strictPort
-                  wait-on: 'http://127.0.0.1:4173/DreamKeeper/'
+                  start: npx vite preview --host 127.0.0.1 --port 4174
+                  wait-on: 'http://127.0.0.1:4174/DreamKeeper/'
               env:
-                  CYPRESS_baseUrl: 'http://127.0.0.1:4173/DreamKeeper/'
+                  CYPRESS_baseUrl: 'http://127.0.0.1:4174/DreamKeeper/'
