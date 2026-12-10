@@ -55,11 +55,33 @@ jobs:
             - name: Install dependencies
               run: npm ci --legacy-peer-deps
 
+            - name: Build production bundle
+              run: npx vite build
+
+            - name: Start preview server and wait for port
+              run: |
+                  npx vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+                  SERVER_PID=$!
+                  for i in $(seq 1 30); do
+                    if curl -sSf http://127.0.0.1:4173/DreamKeeper/ > /dev/null 2>&1; then
+                      echo "Preview server is up"
+                      exit 0
+                    fi
+                    if ! kill -0 $SERVER_PID 2>/dev/null; then
+                      echo "Preview server exited early:"
+                      cat /tmp/preview.log
+                      exit 1
+                    fi
+                    sleep 1
+                  done
+                  echo "Timed out waiting for preview server:"
+                  cat /tmp/preview.log
+                  exit 1
+
             - name: Run Cypress E2E
               uses: cypress-io/github-action@v6
               with:
-                  build: npx vite build
-                  start: npx vite preview --host 127.0.0.1 --port 4173 --strictPort
-                  wait-on: 'http://127.0.0.1:4173/DreamKeeper/'
+                  build: false
+                  install: false
               env:
                   CYPRESS_baseUrl: 'http://127.0.0.1:4173/DreamKeeper/'
