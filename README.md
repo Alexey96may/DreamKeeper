@@ -12,7 +12,7 @@ Offline-first Progressive Web App (PWA) for dream journaling, daily state tracki
 [![Deploy](https://github.com/Alexey96may/DreamKeeper/actions/workflows/deploy.yml/badge.svg)](https://github.com/Alexey96may/DreamKeeper/actions/workflows/deploy.yml)
 [![CI](https://github.com/Alexey96may/DreamKeeper/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexey96may/DreamKeeper/actions/workflows/ci.yml)
 
-![DreamKeeper Banner](./docs/banner.png)
+![DreamKeeper Banner](./docs/banner.jpeg)
 
 ---
 
@@ -40,7 +40,7 @@ The project is built with strict TypeScript typing, schema validation, unit/inte
 
 |            Calendar & Daily Overview             |               Dream Entry & Details               |
 | :----------------------------------------------: | :-----------------------------------------------: |
-| ![Calendar View](./docs/screenshot-calendar.png) | ![Dream Detail View](./docs/screenshot-dream.png) |
+| ![Calendar View](./docs/screenshot-calendar.jpg) | ![Dream Detail View](./docs/screenshot-dream.jpg) |
 
 ---
 
