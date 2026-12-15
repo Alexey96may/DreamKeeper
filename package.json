@@ -35,7 +35,7 @@
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.3",
         "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-        "@tsconfig/node24": "^24.0.4",
+        "@tsconfig/node24": "^24.0.6",
         "@types/jsdom": "^28.0.3",
         "@types/node": "^24.13.3",
         "@types/qrcode": "^1.5.6",
