@@ -23,7 +23,7 @@
         "@popperjs/core": "^2.11.8",
         "@vee-validate/valibot": "^4.15.1",
         "date-fns": "^4.4.0",
-        "idb": "^8.0.3",
+        "idb": "^8.0.4",
         "lucide-vue-next": "^1.0.0",
         "pinia": "^4.0.2",
         "qrcode": "^1.5.4",
